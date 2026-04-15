@@ -1,0 +1,22 @@
+def fog(a):
+    b=[]
+    for i in range(len(a)):
+        if a[i]%23==0:
+            b.append(a[i])
+    t=min(b)
+    return t
+
+
+f = open('17.txt').readlines()
+a=[]
+for i in f:
+    a.append(int(i.strip()))
+m=fog(a)
+count=0
+s=[]
+for i in range(len(a)-1):
+    if a[i]%m==0 or a[i+1]%m==0:
+        count+=1
+        s.append(a[i]+a[i+1])
+
+print(count,max(s))
